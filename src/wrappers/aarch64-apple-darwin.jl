@@ -10,21 +10,15 @@ using Zlib_jll
 using Zstd_jll
 using yaml_cpp_jll
 JLLWrappers.@generate_wrapper_header("asdf_cxx")
-JLLWrappers.@declare_library_product(libasdf_cxx, "@rpath/libasdf-cxx.8.dylib")
 JLLWrappers.@declare_executable_product(asdf_copy)
 JLLWrappers.@declare_executable_product(asdf_demo)
 JLLWrappers.@declare_executable_product(asdf_demo_compression)
 JLLWrappers.@declare_executable_product(asdf_demo_external)
 JLLWrappers.@declare_executable_product(asdf_demo_large)
 JLLWrappers.@declare_executable_product(asdf_ls)
+JLLWrappers.@declare_library_product(libasdf_cxx, "@rpath/libasdf-cxx.8.dylib")
 function __init__()
     JLLWrappers.@generate_init_header(Blosc2_jll, Blosc_jll, Bzip2_jll, Lz4_jll, OpenSSL_jll, Zlib_jll, Zstd_jll, yaml_cpp_jll)
-    JLLWrappers.@init_library_product(
-        libasdf_cxx,
-        "lib/libasdf-cxx.8.0.1.dylib",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
     JLLWrappers.@init_executable_product(
         asdf_copy,
         "bin/asdf-copy",
@@ -53,6 +47,12 @@ function __init__()
     JLLWrappers.@init_executable_product(
         asdf_ls,
         "bin/asdf-ls",
+    )
+
+    JLLWrappers.@init_library_product(
+        libasdf_cxx,
+        "lib/libasdf-cxx.8.0.2.dylib",
+        RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@generate_init_footer()
