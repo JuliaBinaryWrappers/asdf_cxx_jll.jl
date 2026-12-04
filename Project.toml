@@ -1,4 +1,4 @@
-version = "8.0.2+0"
+version = "8.0.3+0"
 name = "asdf_cxx_jll"
 uuid = "4f8305f1-6461-5f12-b534-9c962894ae19"
 
@@ -16,7 +16,7 @@ Bzip2_jll = "6e34b625-4abd-537c-b88f-471c36dfa7a0"
 yaml_cpp_jll = "01fea8cc-7d33-533a-824e-56a766f4ffe8"
 
 [compat]
-Blosc2_jll = "301.300.300"
+Blosc2_jll = "302.500.0"
 OpenSSL_jll = "3.5.0"
 Lz4_jll = "1.10.1"
 Libdl = "< 0.0.1, 1"
